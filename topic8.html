@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 8: Наибольший и наименьший элементы в подмножестве ℤ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>8. Теоремы о существовании наибольшего и наименьшего элементов в подмножестве множества целых чисел</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="theorem">
+            <strong>Теорема 13.</strong> Любое непустое ограниченное снизу подмножество \(B\) множества целых чисел имеет наименьший элемент.
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Пусть \(B\) ограничено снизу элементом \(c\), т.е. \(\forall x \in B : c < x\). Рассмотрим множество
+            \[
+            M = \{ m \in Z \mid \forall x \in B : m < x \}.
+            \]
+            \(M \neq \varnothing\), так как \(c \in M\). Существует \(a \in M\) такой, что \(a' \notin M\) (здесь \(a'\) — следующий за \(a\) элемент в \(\mathbb{Z}\)). Такой элемент \(a\) обязательно найдётся, иначе \(M = Z\). Покажем, что \(a'\) — наименьший в \(B\).</p>
+            <p>\(a \in B \Rightarrow \forall x \in B : a < x\). Предположим, что \(\forall x \in B : a' < x\). Тогда \(a' \in M\), что противоречит условию \(a' \notin M\). Следовательно, предположение неверно. Значит, \(\exists b \in B : b = a'\) такой, что \(\forall x \in B : b \leq x\). Таким образом, \(b\) — наименьший в \(B\).</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема 14.</strong> Любое непустое ограниченное сверху подмножество \(B\) множества целых чисел имеет наибольший элемент.
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Пусть \(B\) ограничено сверху элементом \(c\), т.е. \(\forall x \in B : x < c\). Рассмотрим множество
+            \[
+            M = \{ m \in N \mid \forall x \in B : x < m \}.
+            \]
+            \(M \neq \varnothing\), так как \(c \in M\). Тогда \(M\) ограничено снизу любым элементом из \(B\); следовательно, по <strong>теореме 13</strong>, \(M\) имеет наименьший элемент \(a\). Покажем, что элемент \(s \in Z\) такой, что \(a = s + 1\), является наибольшим в \(B\).</p>
+            <p>Предположим, что \(\forall x \in B : x < s\). Тогда \(s \in M\), что противоречит тому, что \(a\) — наименьший в \(M\). Значит, предположение неверно. Следовательно, \(\exists b \in B : b = s\) такой, что \(\forall x \in B : x \leq b\). Таким образом, \(b\) — наибольший в \(B\).</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

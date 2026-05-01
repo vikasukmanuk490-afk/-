@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 12: Положительный конус и его свойства</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .definition {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>12. Положительный конус и его свойства</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="definition">
+            <strong>Определение.</strong> Кольцо \(K \neq \{0\}\) называется <strong>упорядоченным кольцом</strong>, если существует непустое подмножество \(P \neq \varnothing,\; P \subseteq K\) элементов кольца, называемое <strong>положительным конусом</strong>, удовлетворяющее условиям (аксиомам положительного конуса):
+            <ol>
+                <li>\(0 \notin P\);</li>
+                <li>\(\forall a,b \in P : a+b \in P,\; ab \in P\);</li>
+                <li>\(\forall a \in K : a = 0 \;\lor\; a \in P \;\lor\; -a \in P\).</li>
+            </ol>
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема 7.</strong> Если \(K\) — упорядоченное кольцо с положительным конусом \(P\), то бинарное отношение \(<\), определённое на \(K\) по правилу
+            \[
+            \forall a,b \in K : a < b \;\Longleftrightarrow\; b - a \in P,
+            \]
+            является строгим линейным порядком.
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong>
+
+            <p><em>Отношение \(<\) — антирефлексивно:</em><br>
+            \(\forall a \in K : \neg(a < a)\).<br>
+            Предположим, что \(\exists x \in K : x < x \Rightarrow x - x = 0 \in P\), что противоречит аксиоме (1) положительного конуса. Следовательно, предположение неверно.</p>
+
+            <p><em>Отношение \(<\) — антисимметрично:</em><br>
+            \(\forall a,b \in K : a < b \;\&\; b < a \Rightarrow b = a\).<br>
+            \(a < b \;\&\; b < a \Rightarrow b-a \in P,\; a-b \in P\). Тогда \((b-a)+(a-b) = 0 \in P\), что противоречит аксиоме (1). Таким образом, посылка импликации всегда ложна, следовательно, импликация истинна.</p>
+
+            <p><em>Отношение \(<\) — транзитивно:</em><br>
+            \(\forall a,b,c \in K : a < b \;\&\; b < c \Rightarrow a < c\).<br>
+            \(a < b \;\&\; b < c \Rightarrow b-a \in P,\; c-b \in P\). Тогда \((b-a)+(c-b) = c-a \in P \Rightarrow a < c.\)</p>
+
+            <p><em>Отношение \(<\) — линейно:</em><br>
+            \(\forall a,b \in K : a < b \;\lor\; b < a \;\lor\; a = b\).<br>
+            Пусть \(a,b \in K\), тогда \(b-a \in K\). По аксиоме (3) положительного конуса возможен один из трёх случаев:
+            <ul>
+                <li>\(b-a = 0 \;\Rightarrow\; a = b\),</li>
+                <li>\(b-a \in P \;\Rightarrow\; a < b\),</li>
+                <li>\(-(b-a) = a-b \in P \;\Rightarrow\; b < a\).</li>
+            </ul>
+            </p>
+
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

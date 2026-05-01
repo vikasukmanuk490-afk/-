@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 2: Сложение и умножение целых чисел</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .definition {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>2. Сложение и умножение целых чисел</h1>
+    </div>
+    <div class="topic-content">
+
+        <p>Определим на множестве целых чисел действия сложения и умножения по следующим правилам:</p>
+        \[
+        [a,b] + [c,d] = [a + c,\; b + d]
+        \]
+        \[
+        [a,b] \cdot [c,d] = [ac + bd,\; ad + bc]
+        \]
+
+        <div class="theorem">
+            <strong>Теорема 2.</strong> Действия сложения и умножения целых чисел являются бинарными операциями на фактормножестве \(N^{2}/_{\sim}\).
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong>
+
+            <p><em>Сложение — бинарная операция.</em><br>
+            Сложение определено \(\forall [a,b], [c,d] \in N^{2}/_{\sim}\), т.к. определено сложение любых натуральных чисел. Покажем однозначность:</p>
+
+            \[
+            [a,b] = [a_1,b_1] \;\&\; [c,d] = [c_1,d_1] \;\Rightarrow\; a + b_1 = b + a_1 \;\&\; c + d_1 = d + c_1
+            \]
+            \[
+            \Rightarrow (a + c) + (b_1 + d_1) = (b + d) + (a_1 + c_1)
+            \]
+            \[
+            \Rightarrow (a + c,\; b + d) \sim (a_1 + c_1,\; b_1 + d_1)
+            \]
+            \[
+            \Rightarrow [a + c,\; b + d] = [a_1 + c_1,\; b_1 + d_1].
+            \]
+
+            <p><em>Умножение — бинарная операция.</em><br>
+            Умножение определено \(\forall [a,b], [c,d] \in N^{2}/_{\sim}\), т.к. определено сложение и умножение любых натуральных чисел. Покажем однозначность:</p>
+
+            \[
+            [a,b] = [a_1,b_1] \;\&\; [c,d] = [c_1,d_1] \;\Rightarrow\; a + b_1 = b + a_1 \;\&\; c + d_1 = d + c_1
+            \]
+
+            <p>Составим вспомогательные равенства:</p>
+            \[
+            \begin{aligned}
+            & ac + b_1c = bc + a_1c \\
+            & ad + b_1d = bd + a_1d \\
+            & a_1c + a_1d_1 = a_1d + a_1c_1 \\
+            & b_1c + b_1d_1 = b_1d + b_1c_1
+            \end{aligned}
+            \]
+
+            <p>Сложим левые и правые части всех четырёх равенств. После приведения подобных получаем:</p>
+
+            \[
+            ac + bd + a_1d_1 + b_1c_1 = bc + ad + a_1c_1 + b_1d_1
+            \]
+
+            <p>Это означает:</p>
+            \[
+            (ac + bd,\; ad + bc) \sim (a_1c_1 + b_1d_1,\; a_1d_1 + b_1c_1)
+            \]
+            \[
+            \Rightarrow [ac + bd,\; ad + bc] = [a_1c_1 + b_1d_1,\; a_1d_1 + b_1c_1].
+            \]
+
+            <p>Поскольку \(\forall [a,b], [c,d] \in N^{2}/_{\sim}\) выражения \([a+c,\; b+d]\) и \([ac+bd,\; ad+bc]\) также принадлежат \(N^{2}/_{\sim}\) (сумма и произведение натуральных чисел — натуральные), множество \(N^{2}/_{\sim}\) замкнуто относительно сложения и умножения.</p>
+
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <p>Таким образом, на множестве целых чисел корректно определены операции сложения и умножения, согласованные с отношением эквивалентности. Это позволяет в дальнейшем изучать алгебраическую структуру \((\mathbb{Z}, +, \cdot)\).</p>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

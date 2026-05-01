@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Справочник: Основные понятия (тема 1)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .def-block {
+            background: #fefce8;
+            border-left: 6px solid #eab308;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 1rem;
+        }
+        .def-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #854d0e;
+            margin-bottom: 0.5rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>📖 Справочник: Основные понятия</h1>
+        <p>Определения, используемые в теме «Построение множества целых чисел».</p>
+    </div>
+
+    <div id="def_cartesian" class="def-block">
+        <div class="def-title">✦ Декартов квадрат множества</div>
+        <p>Декартовым квадратом множества \(N\) называется множество всех упорядоченных пар \((x, y)\), где \(x, y \in N\). Обозначение: \(N^2 = N \times N = \{(x,y) \mid x \in N,\; y \in N\}\).</p>
+    </div>
+
+    <div id="def_binary" class="def-block">
+        <div class="def-title">✦ Бинарное отношение</div>
+        <p>Бинарным отношением на множестве \(N^2\) называется любое подмножество \(R \subseteq N^2 \times N^2\). Если \((a,b)R(c,d)\), то говорят, что \((a,b)\) и \((c,d)\) находятся в отношении \(R\). В нашем случае отношение \(\sim\) задаётся условием \(a+d = b+c\).</p>
+    </div>
+
+    <div id="def_reflexive" class="def-block">
+        <div class="def-title">✦ Рефлексивность</div>
+        <p>Отношение \(R\) на множестве \(M\) называется <strong>рефлексивным</strong>, если каждый элемент \(x \in M\) находится в отношении \(R\) с самим собой: \(\forall x \in M: (x,x) \in R\).</p>
+    </div>
+
+    <div id="def_symmetric" class="def-block">
+        <div class="def-title">✦ Симметричность</div>
+        <p>Отношение \(R\) называется <strong>симметричным</strong>, если из \((x,y) \in R\) всегда следует \((y,x) \in R\).</p>
+    </div>
+
+    <div id="def_transitive" class="def-block">
+        <div class="def-title">✦ Транзитивность</div>
+        <p>Отношение \(R\) называется <strong>транзитивным</strong>, если из \((x,y) \in R\) и \((y,z) \in R\) следует \((x,z) \in R\).</p>
+    </div>
+
+    <div id="def_equiv" class="def-block">
+        <div class="def-title">✦ Отношение эквивалентности</div>
+        <p>Бинарное отношение, которое одновременно является <strong>рефлексивным, симметричным и транзитивным</strong>, называется отношением эквивалентности. Оно разбивает множество на непересекающиеся классы.</p>
+    </div>
+
+    <div id="def_classes" class="def-block">
+        <div class="def-title">✦ Классы эквивалентности</div>
+        <p>Если \(\sim\) — отношение эквивалентности на множестве \(M\), то для элемента \(a \in M\) классом эквивалентности называется множество \([a] = \{ x \in M \mid x \sim a \}\). Все классы образуют разбиение множества \(M\).</p>
+    </div>
+
+    <div id="def_factorset" class="def-block">
+        <div class="def-title">✦ Фактор-множество</div>
+        <p>Фактор-множеством множества \(M\) по отношению эквивалентности \(\sim\) называется множество всех классов эквивалентности. Обозначение: \(M/_{\sim}\).</p>
+    </div>
+
+    <a href="topic1.html" class="back-link">← Вернуться к теме 1</a>
+    &nbsp;&nbsp;
+    <a href="index.html" class="back-link">🏠 К оглавлению</a>
+</div>
+</body>
+</html>

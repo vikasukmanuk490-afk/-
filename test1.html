@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест: Построение множества целых чисел</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .question {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e40af;
+            border-left: 5px solid #3b82f6;
+            padding-left: 15px;
+        }
+        .question-text {
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            background: #f8fafc;
+            padding: 0.8rem;
+            border-radius: 0.75rem;
+        }
+        .answer-input {
+            padding: 8px 15px;
+            border-radius: 28px;
+            border: 1px solid #cbd5e1;
+            width: 300px;
+            font-size: 1rem;
+        }
+        .btn-check {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 15px;
+            transition: 0.2s;
+        }
+        .btn-check:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-check:hover:not(:disabled) {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 1rem;
+            background: #f1f5f9;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .correct {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .wrong {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .nav-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: #1e293b;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .nav-btn:hover {
+            background: #0f172a;
+            transform: translateY(-2px);
+        }
+        select {
+            padding: 8px 12px;
+            border-radius: 28px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.95rem;
+            min-width: 180px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        td {
+            padding: 8px;
+        }
+        .attempts-info {
+            background: #eef2ff;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .reset-attempts {
+            background: #f59e0b;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .best-score {
+            font-weight: 700;
+            color: #10b981;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>📝 Тест по теме: «Построение множества целых чисел»</h1>
+        <p>У вас есть 3 попытки. Сохраняется лучший результат.</p>
+    </div>
+
+    <div class="attempts-info" id="attemptsInfo">
+        <span>📊 <strong>Осталось попыток:</strong> <span id="attemptsLeft">3</span></span>
+        <span>🏆 <strong>Лучший результат:</strong> <span id="bestPercent">0</span>%</span>
+        <button class="reset-attempts" id="resetAttemptsBtn">🔄 Сбросить попытки</button>
+    </div>
+
+    <div class="quiz-container" id="quizContainer"></div>
+
+    <!-- Постоянные кнопки навигации внизу -->
+    <div class="nav-buttons">
+        <a href="topic1.html" class="nav-btn">📖 Вернуться к теме</a>
+        <a href="index.html" class="nav-btn">🏠 Вернуться к оглавлению</a>
+    </div>
+</div>
+
+<script>
+    // ---------- Данные для заданий на соответствие ----------
+    const match2Left = ['(1,6)', '(3,7)', '(10,3)', '(3,3)', '(5,1)'];
+    const match2Right = ['(8,1)', '(1,1)', '(3,8)', '(6,2)', '(5,9)'];
+    const match2Correct = [2, 4, 0, 1, 3];   // (1,6)~(3,8), (3,7)~(5,9), (10,3)~(8,1), (3,3)~(1,1), (5,1)~(6,2)
+
+    const match4Left = ['[1,6]', '[3,7]', '[10,3]', '[3,3]', '[5,1]'];
+    const match4Right = ['[8,1]', '[1,1]', '[3,8]', '[6,2]', '[5,9]'];
+    const match4Correct = [2, 4, 0, 1, 3];
+
+    const correctTask1 = "135";
+    const correctTask3 = "14567910";
+
+    let userMatch2 = new Array(5).fill(-1);
+    let userMatch4 = new Array(5).fill(-1);
+
+    const ATTEMPTS_KEY = 'test1_attempts_left';
+    const BEST_KEY = 'test1_best_percent';
+    const TEST_SCORE_KEY = 'test1_score';
+
+    function saveBestPercent(percent) {
+        let best = localStorage.getItem(BEST_KEY);
+        best = best ? parseInt(best) : 0;
+        if (percent > best) {
+            localStorage.setItem(BEST_KEY, percent);
+            localStorage.setItem(TEST_SCORE_KEY, JSON.stringify({ score: Math.round(percent/25), max: 4, percent: percent }));
+        }
+    }
+
+    function getBestPercent() {
+        let best = localStorage.getItem(BEST_KEY);
+        return best ? parseInt(best) : 0;
+    }
+
+    function getAttemptsLeft() {
+        let attempts = localStorage.getItem(ATTEMPTS_KEY);
+        if (attempts === null) {
+            localStorage.setItem(ATTEMPTS_KEY, '3');
+            return 3;
+        }
+        return parseInt(attempts);
+    }
+
+    function setAttemptsLeft(attempts) {
+        localStorage.setItem(ATTEMPTS_KEY, attempts.toString());
+        updateAttemptsDisplay();
+    }
+
+    function decrementAttempts() {
+        let left = getAttemptsLeft();
+        if (left > 0) {
+            setAttemptsLeft(left - 1);
+        }
+        return left - 1;
+    }
+
+    function resetAttempts() {
+        localStorage.setItem(ATTEMPTS_KEY, '3');
+        localStorage.removeItem(BEST_KEY);
+        localStorage.removeItem(TEST_SCORE_KEY);
+        updateAttemptsDisplay();
+        enableQuiz(true);
+        resetQuiz();
+    }
+
+    function updateAttemptsDisplay() {
+        const left = getAttemptsLeft();
+        document.getElementById('attemptsLeft').innerText = left;
+        const best = getBestPercent();
+        document.getElementById('bestPercent').innerText = best;
+        const checkBtn = document.getElementById('checkButton');
+        if (checkBtn) checkBtn.disabled = (left === 0);
+    }
+
+    function enableQuiz(enabled) {
+        const checkBtn = document.getElementById('checkButton');
+        if (checkBtn) checkBtn.disabled = !enabled;
+    }
+
+    window.checkAnswers = function() {
+        let attemptsLeft = getAttemptsLeft();
+        if (attemptsLeft <= 0) {
+            alert('Вы использовали все 3 попытки. Нажмите «Сбросить попытки», чтобы пройти тест заново.');
+            return;
+        }
+
+        let totalScore = 0;
+        const maxScore = 4;
+        let feedbackHtml = '';
+
+        const task1Answer = document.getElementById('task1Answer').value.trim().replace(/\s/g, '');
+        const task1Correct = (task1Answer === correctTask1);
+        if (task1Correct) totalScore++;
+        feedbackHtml += `<p><strong>Задание 1:</strong> ${task1Correct ? '✓ Верно' : '✗ Неверно'}. Правильный ответ: ${correctTask1} (пары (1,6), (4,4), (6,10)).</p>`;
+
+        let match2CorrectCount = 0;
+        for (let i = 0; i < userMatch2.length; i++) {
+            if (userMatch2[i] === match2Correct[i]) match2CorrectCount++;
+        }
+        const match2Ok = (match2CorrectCount === 5);
+        if (match2Ok) totalScore++;
+        feedbackHtml += `<p><strong>Задание 2:</strong> ${match2Ok ? '✓ Верно' : '✗ Неверно'}. Правильные соответствия:<br>`;
+        for (let i = 0; i < match2Left.length; i++) {
+            feedbackHtml += `${match2Left[i]} ∼ ${match2Right[match2Correct[i]]}<br>`;
+        }
+        feedbackHtml += `</p>`;
+
+        const task3Answer = document.getElementById('task3Answer').value.trim().replace(/\s/g, '');
+        const task3Correct = (task3Answer === correctTask3);
+        if (task3Correct) totalScore++;
+        feedbackHtml += `<p><strong>Задание 3:</strong> ${task3Correct ? '✓ Верно' : '✗ Неверно'}. Правильный ответ: ${correctTask3} (пары: (1,6), (7,12), (6,11), (4,9), (3,8), (5,10), (2,7)).</p>`;
+
+        let match4CorrectCount = 0;
+        for (let i = 0; i < userMatch4.length; i++) {
+            if (userMatch4[i] === match4Correct[i]) match4CorrectCount++;
+        }
+        const match4Ok = (match4CorrectCount === 5);
+        if (match4Ok) totalScore++;
+        feedbackHtml += `<p><strong>Задание 4:</strong> ${match4Ok ? '✓ Верно' : '✗ Неверно'}. Правильные соответствия:<br>`;
+        for (let i = 0; i < match4Left.length; i++) {
+            feedbackHtml += `${match4Left[i]} = ${match4Right[match4Correct[i]]}<br>`;
+        }
+        feedbackHtml += `</p>`;
+
+        const percent = Math.round(totalScore / maxScore * 100);
+        saveBestPercent(percent);
+        decrementAttempts();
+
+        const resultDiv = document.getElementById('resultArea');
+        resultDiv.innerHTML = `<h3>Результат текущей попытки: ${totalScore} из ${maxScore} (${percent}%)</h3>
+                               <p>Лучший результат: ${getBestPercent()}%</p>
+                               ${feedbackHtml}`;
+        resultDiv.classList.remove('correct', 'wrong');
+        resultDiv.classList.add(percent >= 60 ? 'correct' : 'wrong');
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        updateAttemptsDisplay();
+    };
+
+    window.resetQuiz = function() {
+        document.getElementById('task1Answer').value = '';
+        document.getElementById('task3Answer').value = '';
+        userMatch2.fill(-1);
+        userMatch4.fill(-1);
+        for (let i = 0; i < 5; i++) {
+            const sel2 = document.getElementById(`match2_${i}`);
+            if (sel2) sel2.value = '-1';
+            const sel4 = document.getElementById(`match4_${i}`);
+            if (sel4) sel4.value = '-1';
+        }
+        const resultDiv = document.getElementById('resultArea');
+        if (resultDiv) {
+            resultDiv.innerHTML = '';
+            resultDiv.classList.remove('correct', 'wrong');
+        }
+    };
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        if (!container) return;
+
+        let html = `
+            <div class="question">
+                <div class="question-title">Задание 1</div>
+                <div class="question-text">Какие из следующих пар чисел лежат во множестве N²:<br>
+                1. (1,6)  2. (0,6)  3. (4,4)  4. (-5,6)  5. (6,10).<br>
+                В ответ укажите номера пар в порядке возрастания и без пробелов.</div>
+                <div class="options">
+                    <input type="text" id="task1Answer" class="answer-input" placeholder="Например: 135">
+                </div>
+            </div>
+            <div class="question">
+                <div class="question-title">Задание 2</div>
+                <div class="question-text">Установите соответствие между парами натуральных чисел, лежащих в отношении ∼:</div>
+                <div id="match2Container"></div>
+            </div>
+            <div class="question">
+                <div class="question-title">Задание 3</div>
+                <div class="question-text">Какие из следующих пар натуральных чисел лежат в классе [2,7]:<br>
+                1. (1,6)  2. (0,6)  3. (8,3)  4. (7,12)  5. (6,11)  6. (4,9)  7. (3,8)  8. (3,3)  9. (5,10)  10. (2,7)<br>
+                В ответ укажите номера пар в порядке возрастания и без пробелов.</div>
+                <div class="options">
+                    <input type="text" id="task3Answer" class="answer-input" placeholder="Например: 14567910">
+                </div>
+            </div>
+            <div class="question">
+                <div class="question-title">Задание 4</div>
+                <div class="question-text">Установите соответствие между равными классами эквивалентности фактор-множества N²/∼</div>
+                <div id="match4Container"></div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-check" id="checkButton" onclick="checkAnswers()">✅ Проверить ответы</button>
+                <button class="btn-check" style="background:#6c757d;" onclick="resetQuiz()">🔄 Сбросить ввод</button>
+            </div>
+            <div id="resultArea" class="result"></div>
+        `;
+        container.innerHTML = html;
+
+        const match2Div = document.getElementById('match2Container');
+        let match2Html = '<tr>';
+        for (let i = 0; i < match2Left.length; i++) {
+            match2Html += `
+                <tr>
+                    <td style="padding: 8px; font-weight:600;">${match2Left[i]}</td>
+                    <td style="padding: 8px;">→</td>
+                    <td style="padding: 8px;">
+                        <select id="match2_${i}" onchange="updateMatch2(${i}, this.value)">
+                            <option value="-1" ${userMatch2[i]===-1 ? 'selected' : ''}>Выберите...</option>
+                            ${match2Right.map((opt, idx) => `<option value="${idx}" ${userMatch2[i]===idx ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                    </td>
+                </tr>
+            `;
+        }
+        match2Html += '</table>';
+        match2Div.innerHTML = match2Html;
+
+        const match4Div = document.getElementById('match4Container');
+        let match4Html = '<tr>';
+        for (let i = 0; i < match4Left.length; i++) {
+            match4Html += `
+                <tr>
+                    <td style="padding: 8px; font-weight:600;">${match4Left[i]}</td>
+                    <td style="padding: 8px;">→</td>
+                    <td style="padding: 8px;">
+                        <select id="match4_${i}" onchange="updateMatch4(${i}, this.value)">
+                            <option value="-1" ${userMatch4[i]===-1 ? 'selected' : ''}>Выберите...</option>
+                            ${match4Right.map((opt, idx) => `<option value="${idx}" ${userMatch4[i]===idx ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                    </td>
+                </tr>
+            `;
+        }
+        match4Html += '</table>';
+        match4Div.innerHTML = match4Html;
+    }
+
+    window.updateMatch2 = function(idx, val) {
+        userMatch2[idx] = parseInt(val);
+    };
+    window.updateMatch4 = function(idx, val) {
+        userMatch4[idx] = parseInt(val);
+    };
+
+    renderQuiz();
+    updateAttemptsDisplay();
+
+    document.getElementById('resetAttemptsBtn').addEventListener('click', () => {
+        if (confirm('Сбросить счётчик попыток и лучший результат? Вы сможете пройти тест ещё 3 раза.')) {
+            resetAttempts();
+        }
+    });
+</script>
+</body>
+</html>

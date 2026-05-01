@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 5: Строение кольца целых чисел</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .remark {
+            background: #fef9e3;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>5. Строение кольца целых чисел</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="theorem">
+            <strong>Теорема 5.</strong> \(Z = N \cup \{0\} \cup N^{-}\), где \(N^{-} = \{ x \in Z \mid x = -n,\; n \in N \}\).
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Очевидно, что \(N \cup \{0\} \cup N^{-} \subseteq Z\). Покажем обратное включение.</p>
+            <p>Возьмём произвольное целое число \([x,y]\). Тогда возможен один из следующих случаев:</p>
+            <ol>
+                <li>
+                    \(x = y \;\Rightarrow\; [x,y] = 0 \;\Rightarrow\; [x,y] \in \{0\}\);
+                </li>
+                <li>
+                    \(y < x \;\Rightarrow\; \exists k \in N : x = y + k \;\Rightarrow\; [x,y] = [y+k,\; y] = [k',1] \in N\);
+                </li>
+                <li>
+                    \(x < y \;\Rightarrow\; \exists m \in N : y = x + m \;\Rightarrow\; [x,y] = [x,\; x+m] = [1,m'] = -[m',1] \in N^{-}\).
+                </li>
+            </ol>
+            \[
+            \left. \begin{aligned}
+                & N \cup \{0\} \cup N^{-} \subseteq Z \\
+                & Z \subseteq N \cup \{0\} \cup N^{-}
+            \end{aligned} \right| \;\Rightarrow\; Z = N \cup \{0\} \cup N^{-}.
+            \]
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема 6.</strong> Кольцо целых чисел единственное.
+        </div>
+        <p><em>(без доказательства)</em></p>
+
+        <div class="remark">
+            <strong>Замечание.</strong> Теорема 6 доказывает категоричность системы целых чисел.
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

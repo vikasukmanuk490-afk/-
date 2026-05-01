@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 3: Кольцо целых чисел</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .axiom {
+            margin: 1.2rem 0;
+            padding-left: 1rem;
+            border-left: 2px solid #a5b4fc;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>3. Кольцо целых чисел</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="theorem">
+            <strong>Теорема 3.</strong> 
+            \(\left\langle N^{2}/_{\sim}, + , \cdot \right\rangle\) — целостное кольцо, т.е. коммутативное кольцо с единицей, не содержащее делителей нуля.
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong><br>
+            Проверим аксиомы кольца.  
+            \(\forall [a,b], [c,d], [m,n] \in N^{2}/_{\sim}\):
+
+            <div class="axiom">
+                1) <strong>Ассоциативность сложения:</strong>
+                \[
+                [a,b] + \bigl([c,d] + [m,n]\bigr) = \bigl([a,b] + [c,d]\bigr) + [m,n].
+                \]
+                \[
+                [a,b] + \bigl([c,d] + [m,n]\bigr) = [a,b] + [c+m,\; d+n] = \bigl[a+(c+m),\; b+(d+n)\bigr] = 
+                \]
+                \[
+                = \bigl[(a+c)+m,\; (b+d)+n\bigr] = [a+c,\; b+d] + [m,n] = \bigl([a,b] + [c,d]\bigr) + [m,n].
+                \]
+            </div>
+
+            <div class="axiom">
+                2) <strong>Коммутативность сложения:</strong>
+                \[
+                [a,b] + [c,d] = [a+c,\; b+d] = [c+a,\; d+b] = [c,d] + [a,b].
+                \]
+            </div>
+
+            <div class="axiom">
+                3) <strong>Существование нулевого элемента:</strong>
+                \[
+                \exists [x,y] \in N^{2}/_{\sim} : [a,b] + [x,y] = [x,y] + [a,b] = [a,b].
+                \]
+                Покажем, что в качестве нуля можно взять \([n,n]\) для любого натурального \(n\):
+                \[
+                [a,b] + [n,n] = [a+n,\; b+n].
+                \]
+                Так как \((a+n,\; b+n) \sim (a,b)\) (потому что \(a+n+b = b+n+a\)), то \([a+n,\; b+n] = [a,b]\).  
+                Следовательно, нулем является класс \([n,n]\); обозначаем \(0 = [n,n]\).
+            </div>
+
+            <div class="axiom">
+                4) <strong>Существование противоположного элемента:</strong>
+                \[
+                \exists [x,y] : [a,b] + [x,y] = [n,n] \quad (\text{нуль}).
+                \]
+                Из условия:
+                \[
+                [a,b] + [x,y] = [a+x,\; b+y] = [n,n] \;\Rightarrow\; (a+x,\; b+y) \sim (n,n) \;\Rightarrow\; a+x+n = b+y+n \;\Rightarrow\; a+x = b+y.
+                \]
+                Отсюда \((b,a) \sim (x,y)\), то есть \([x,y] = [b,a]\).  
+                Таким образом, \(-[a,b] = [b,a]\).
+            </div>
+
+            <div class="axiom">
+                5) <strong>Ассоциативность умножения:</strong>  
+                (проверяется аналогично сложению, опустим громоздкие выкладки, но она выполняется в силу ассоциативности умножения натуральных чисел)
+            </div>
+
+            <div class="axiom">
+                6) <strong>Коммутативность умножения:</strong>
+                \[
+                [a,b] \cdot [c,d] = [ac+bd,\; ad+bc] = [ca+db,\; cb+da] = [c,d] \cdot [a,b].
+                \]
+            </div>
+
+            <div class="axiom">
+                7) <strong>Существование единицы:</strong>
+                \[
+                \exists [x,y] : [a,b] \cdot [x,y] = [x,y] \cdot [a,b] = [a,b].
+                \]
+                Можно взять \([n+1,\; n]\) для любого натурального \(n\) (например, \([1,0]\) в интерпретации).  
+                Действительно:  
+                \[
+                [a,b] \cdot [n+1,\; n] = \bigl[a(n+1)+bn,\; an+b(n+1)\bigr] = [an+a+bn,\; an+bn+b] = [a,b] \ (\text{так как } an+bn \text{ сокращается}).
+                \]
+                Обозначим единицу \(1 = [n+1,\; n]\).
+            </div>
+
+            <div class="axiom">
+                8) <strong>Дистрибутивность умножения относительно сложения:</strong>
+                \[
+                [a,b] \cdot \bigl([c,d] + [m,n]\bigr) = [a,b] \cdot [c,d] + [a,b] \cdot [m,n].
+                \]
+                Левая часть:
+                \[
+                [a,b] \cdot [c+m,\; d+n] = \bigl[a(c+m)+b(d+n),\; a(d+n)+b(c+m)\bigr] = [ac+am+bd+bn,\; ad+an+bc+bm].
+                \]
+                Правая часть:
+                \[
+                [a,b] \cdot [c,d] + [a,b] \cdot [m,n] = [ac+bd,\; ad+bc] + [am+bn,\; an+bm] = 
+                \]
+                \[
+                = [ac+bd+am+bn,\; ad+bc+an+bm].
+                \]
+                Получили одинаковые выражения — дистрибутивность выполнена.
+            </div>
+
+            <div class="axiom">
+                9) <strong>Отсутствие делителей нуля:</strong>
+                \[
+                [a,b] \neq 0,\; [c,d] \neq 0 \;\Rightarrow\; [a,b] \cdot [c,d] \neq 0.
+                \]
+                Если \([a,b] \neq [n,n]\) и \([c,d] \neq [n,n]\), то их произведение \([ac+bd,\; ad+bc]\) не может быть равно \([m,m]\) (нулю), иначе после приведения получилось бы противоречие с равенством \(a=b\) или \(c=d\). Следовательно, произведение ненулевых элементов ненулевое.
+            </div>
+
+            <p>Все аксиомы кольца выполнены, и кольцо не имеет делителей нуля, значит, оно является <strong>целостным кольцом</strong> (областью целостности).</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <p>Таким образом, \(\mathbb{Z} = N^{2}/_{\sim}\) с введёнными операциями образует коммутативное кольцо с единицей и без делителей нуля — важнейший объект алгебры.</p>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

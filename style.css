@@ -1,0 +1,139 @@
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #f8f9fc 0%, #eef2f8 100%);
+    color: #1a2c3e;
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.92);
+    border-radius: 2rem;
+    padding: 2rem 2rem 3rem;
+    box-shadow: 0 25px 45px -12px rgba(0,0,0,0.2);
+    backdrop-filter: blur(2px);
+}
+
+/* Заголовок по центру */
+.center-title {
+    text-align: center;
+    font-size: 2.8rem;
+    color: #0b3b5f;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.5px;
+    border-bottom: 4px solid #3a86ff;
+    display: inline-block;
+    width: auto;
+    padding-bottom: 8px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .center-title {
+        font-size: 2rem;
+        white-space: normal;
+    }
+}
+
+.subtitle {
+    text-align: center;
+    color: #2c5282;
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+}
+
+/* Сетка карточек тем */
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.topic-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.2rem 1.8rem;
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: all 0.25s ease;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    background: #eef2ff;
+    border-color: #3b82f6;
+    box-shadow: 0 20px 25px -12px rgba(59,130,246,0.3);
+    color: #1e40af;
+}
+
+/* Стили для страниц тем */
+.topic-header {
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #cbd5e6;
+    padding-bottom: 0.8rem;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    background: #1e293b;
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.back-link:hover {
+    background: #0f172a;
+    transform: translateX(-5px);
+}
+
+.topic-content {
+    font-size: 1.05rem;
+}
+
+.topic-content h2 {
+    color: #0f172a;
+    margin: 1.2rem 0 0.6rem;
+}
+
+.topic-content p {
+    margin-bottom: 1rem;
+}
+
+.topic-content ul, .topic-content ol {
+    margin-left: 2rem;
+    margin-bottom: 1rem;
+}
+
+.theorem {
+    background: #f1f5f9;
+    border-left: 5px solid #3b82f6;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    margin: 1.2rem 0;
+    font-style: normal;
+    font-weight: 500;
+}

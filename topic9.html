@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 9: Абсолютная величина целого числа и его свойства</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .definition {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .remark {
+            background: #fef9e3;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .property {
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>9. Абсолютная величина целого числа и его свойства</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="definition">
+            <strong>Определение.</strong> Абсолютной величиной (или модулем) целого числа \(a\) называется число
+            \[
+            |a| = \max\{a, -a\}.
+            \]
+        </div>
+
+        <div class="remark">
+            <strong>Замечание.</strong> Данное определение корректно, поскольку множество \(\{a, -a\}\) ограничено, следовательно, имеет наибольший элемент.
+        </div>
+
+        <p><strong>Свойства модуля:</strong> (доказательство самостоятельно — ниже приведены основные)</p>
+
+        <div class="proof">
+            <strong>Доказательство свойств 1–2</strong> (неотрицательность и \(|a|=0 \Leftrightarrow a=0\)) следуют непосредственно из определения.
+
+            <div class="property">Свойство 3. \(|ab| = |a| \cdot |b|\).</div>
+            <p>Рассмотрим все возможные случаи:</p>
+            <ol>
+                <li>\(a \geq 0,\; b \geq 0 \Rightarrow |a| = a,\; |b| = b,\; ab \geq 0\). Получаем: \(|a| \cdot |b| = ab = |ab|\).</li>
+                <li>\(a \geq 0,\; b < 0 \Rightarrow |a| = a,\; |b| = -b,\; a(-b) = -ab \geq 0\). Отсюда: \(|a| \cdot |b| = -ab = |-ab| = |ab|\).</li>
+                <li>\(a < 0,\; b \geq 0 \Rightarrow |a| = -a,\; |b| = b,\; (-a)b = -ab \geq 0\). Получаем: \(|a| \cdot |b| = -ab = |-ab| = |ab|\).</li>
+                <li>\(a < 0,\; b < 0 \Rightarrow |a| = -a,\; |b| = -b,\; (-a)(-b) = ab \geq 0\). Следовательно: \(|a| \cdot |b| = ab = |ab|\).</li>
+            </ol>
+            <p>Таким образом, во всех возможных случаях выполняется равенство \(|ab| = |a| \cdot |b|\).</p>
+
+            <div class="property">Свойство 4. \(|a + b| \leq |a| + |b|\) (неравенство треугольника).</div>
+            <p>Из \(|a| \geq a\) и \(|b| \geq b\) получаем: \(|a| + |b| \geq a + b\).</p>
+            <p>Из \(|a| \geq -a\) и \(|b| \geq -b\) получаем: \(|a| + |b| \geq (-a) + (-b) = -(a+b)\).</p>
+            <p>Если \(a+b \geq 0\), то \(a+b = |a+b|\); если \(a+b < 0\), то \(-(a+b) = |a+b|\). В обоих случаях имеем: \(|a+b| \leq |a| + |b|\).</p>
+
+            <div class="property">Свойство 5. \(\bigl||a| - |b|\bigr| \leq |a + b|\).</div>
+            <p>Из \(|a| = |(a+b) + (-b)| \leq |a+b| + |-b| = |a+b| + |b|\) следует \(|a| - |b| \leq |a+b|\). Аналогично, \(|b| - |a| \leq |a+b|\). Поэтому \(\bigl||a| - |b|\bigr| \leq |a+b|\).</p>
+
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

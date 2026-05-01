@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 11: Архимедовская расположенность кольца целых чисел</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>11. Архимедовская расположенность кольца целых чисел</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="theorem">
+            <strong>Теорема 16.</strong> Кольцо целых чисел является архимедовски расположенным, т.е. выполняется следующее условие (аксиома Архимеда):
+            \[
+            \forall a,b \in Z,\; \text{где } b \in N,\; \exists n \in N : a < nb.
+            \]
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Пусть \(a\) и \(b\) — натуральные числа. Докажем справедливость утверждения методом математической индукции по \(b\).</p>
+            <ul>
+                <li><strong>База индукции:</strong> \(b = 1\).<br>
+                \(a < a + 1 \Rightarrow a < (a+1) \cdot 1 \Rightarrow a < (a+1) \cdot b\), следовательно, \(n = a + 1\).</li>
+                <li><strong>Индуктивное предположение:</strong> пусть верно для \(b = k\), т.е. \(\exists m \in N : a < m k\).</li>
+                <li><strong>Проверим для \(b = k + 1\):</strong> \(\exists t \in N : a < t(k+1)\).<br>
+                Из \(a < mk\) и \(mk < m(k+1)\) получаем \(a < m(k+1)\), значит, \(t = m\).</li>
+            </ul>
+            <p>Теперь рассмотрим произвольные \(a \in Z\), \(b \in N\). Возможны случаи:</p>
+            <ul>
+                <li>\(a \in N^{-} \cup \{0\}\) (т.е. \(a \leq 0\)): тогда \(a < 1 \cdot b\), следовательно, \(n = 1\).</li>
+                <li>\(a \in N\): существование \(n\) доказано выше (первая часть).</li>
+            </ul>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема 17.</strong> Кольцо целых чисел не является всюду плотным.
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Поскольку \(N \subseteq Z\), а \(N\) не является всюду плотным (между двумя последовательными натуральными числами нет других натуральных чисел), то и \(Z\) также всюду плотным не будет.</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 1: Построение множества целых чисел</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .definition {
+            background: #ecfdf5;
+            border-left: 4px solid #10b981;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 30px 0 20px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 10px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .action-btn.ref {
+            background: #8b5cf6;
+        }
+        .action-btn.test {
+            background: #10b981;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.95);
+        }
+        .progress-card {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 0.8rem 1.5rem;
+            margin: 1rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .progress-circle {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+        .progress-circle svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .progress-circle circle {
+            fill: none;
+            stroke-width: 5;
+            stroke-linecap: round;
+        }
+        .progress-circle .bg {
+            stroke: #e2e8f0;
+        }
+        .progress-circle .fill {
+            stroke: #10b981;
+            stroke-dasharray: 126;
+            stroke-dashoffset: 126;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .term-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .reset-score {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>1. Построение множества целых чисел</h1>
+    </div>
+
+    <!-- Блок уровня проходимости теста с круговым индикатором -->
+    <div class="progress-card" id="progressCard">
+        <span>📊 <strong>Ваш лучший результат теста:</strong></span>
+        <div class="progress-circle" id="topicProgressCircle">
+            <svg viewBox="0 0 40 40">
+                <circle class="bg" cx="20" cy="20" r="16"></circle>
+                <circle class="fill" cx="20" cy="20" r="16"></circle>
+            </svg>
+            <div class="progress-text" id="topicProgressText">0%</div>
+        </div>
+        <button class="reset-score" id="resetTestBtn">Сбросить результат</button>
+    </div>
+
+    <div class="topic-content">
+        <p>Рассмотрим множество \(N^{2} = \left\{ (x,y)\mid x,y \in \mathbb{N} \right\}\)  
+        (<a href="reference1.html#def_cartesian" class="term-link" target="_blank">декартов квадрат множества</a> натуральных чисел).</p>
+
+        <p>На множестве \(N^{2}\) введём <a href="reference1.html#def_binary" class="term-link" target="_blank">бинарное отношение</a> \(\sim\) по следующему правилу:</p>
+        \[
+        \forall(a,b),\,(c,d) \in N^{2}:\quad (a,b) \sim (c,d) \;\Longleftrightarrow\; a + d = b + c.
+        \]
+
+        <div class="theorem">
+            <strong>Теорема 1.</strong> Отношение \(\sim\) на множестве \(N^{2}\) есть <a href="reference1.html#def_equiv" class="term-link" target="_blank">отношение эквивалентности</a>  
+            (<a href="reference1.html#def_reflexive" class="term-link" target="_blank">рефлексивно</a>, <a href="reference1.html#def_symmetric" class="term-link" target="_blank">симметрично</a>, <a href="reference1.html#def_transitive" class="term-link" target="_blank">транзитивно</a>).
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <ul>
+                <li><em>Рефлексивность:</em> \(\forall a,b \in \mathbb{N}\; a+b = b+a \Rightarrow \forall(a,b)\in N^{2}\; (a,b)\sim(a,b)\).</li>
+                <li><em>Симметричность:</em> \(\forall(a,b),(c,d)\in N^{2}\; (a,b)\sim(c,d) \Rightarrow a+d = b+c \Rightarrow c+b = d+a \Rightarrow (c,d)\sim(a,b)\).</li>
+                <li><em>Транзитивность:</em> \(\forall(a,b),(c,d),(m,n)\in N^{2}\; (a,b)\sim(c,d)\ \&\ (c,d)\sim(m,n) \Rightarrow a+d = b+c\ \&\ c+n = d+m \Rightarrow a+d+c+n = b+c+d+m \Rightarrow a+n = b+m \Rightarrow (a,b)\sim(m,n)\).</li>
+            </ul>
+            Что и требовалось доказать.
+        </div>
+
+        <p>Поскольку отношение \(\sim\) является отношением эквивалентности, имеют место <a href="reference1.html#def_classes" class="term-link" target="_blank">классы эквивалентности</a>:</p>
+        \[
+        [a,b] = \left\{ (x,y) \in N^{2} \mid (x,y) \sim (a,b) \right\}.
+        \]
+
+        <div class="definition">
+            <strong>Определение.</strong> <em>Целыми числами</em> назовём элементы <a href="reference1.html#def_factorset" class="term-link" target="_blank">фактор-множества</a>  
+            \[
+            \mathbb{Z} = N^{2}/_{\sim} = \left\{ [a,b] \mid (a,b) \in N^{2} \right\}.
+            \]
+        </div>
+    </div>
+
+    <!-- Кнопки справочник и тест внизу -->
+    <div class="action-buttons">
+        <a href="reference1.html" class="action-btn ref" target="_blank">📚 Открыть справочный материал</a>
+        <a href="test1.html" class="action-btn test">📝 Пройти тест</a>
+    </div>
+
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+
+<script>
+    function updateProgressCircle(percent) {
+        const circle = document.querySelector('#topicProgressCircle .fill');
+        const textEl = document.getElementById('topicProgressText');
+        if (!circle) return;
+        const radius = 16;
+        const circumference = 2 * Math.PI * radius; // ≈ 100.53
+        const offset = circumference - (percent / 100) * circumference;
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = offset;
+        textEl.textContent = `${percent}%`;
+    }
+
+    function loadScore() {
+        const saved = localStorage.getItem('test1_best_percent');
+        let percent = 0;
+        if (saved !== null) {
+            percent = parseInt(saved);
+        }
+        updateProgressCircle(percent);
+    }
+
+    function resetScore() {
+        if (confirm('Сбросить результат теста? Это очистит данные о прохождении.')) {
+            localStorage.removeItem('test1_best_percent');
+            localStorage.removeItem('test1_score');
+            localStorage.removeItem('test1_attempts_left');
+            updateProgressCircle(0);
+            // также обновить главную страницу, если она открыта
+            if (window.opener) {
+                try { window.opener.location.reload(); } catch(e) {}
+            }
+        }
+    }
+
+    document.getElementById('resetTestBtn').addEventListener('click', resetScore);
+    loadScore();
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'test1_best_percent') loadScore();
+    });
+</script>
+</body>
+</html>

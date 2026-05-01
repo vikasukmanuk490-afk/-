@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 10: Теорема о делении с остатком</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>10. Теорема о делении с остатком</h1>
+    </div>
+    <div class="topic-content">
+
+        <div class="theorem">
+            <strong>Теорема 15.</strong> \(\forall a,b \in Z\), где \(b \neq 0\), существует и притом единственная пара целых чисел \(q,r \in Z\) такая, что
+            \[
+            a = bq + r,\quad 0 \leq r < |b|.
+            \]
+            \(r\) называется остатком при делении \(a\) на \(b\), \(q\) — неполным частным.
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong>
+
+            <p><em>Существование.</em><br>
+            Проведём методом математической индукции в третьей форме.</p>
+
+            <p><strong>1. База индукции.</strong><br>
+            Рассмотрим множество \(B = \{ bn \mid n \in Z \}\). Очевидно, это множество непустое и не ограничено сверху. Для любого элемента \(bn \in B\) теорема о делении с остатком в части существования верна, поскольку \(b \neq 0\), \(bn = b \cdot n + 0\), где \(q = n,\ r = 0\), и \(0 \leq r < |b|\).</p>
+
+            <p><strong>2. Индуктивное предположение.</strong><br>
+            Предположим, что для произвольного целого числа \(z\) данная теорема справедлива, то есть \(z = bq + r\), где \(0 \leq r < |b|\).</p>
+
+            <p><strong>3. Проверим справедливость утверждения для числа \(z - 1\).</strong><br>
+            \(z = bq + r \;\Rightarrow\; z - 1 = bq + (r - 1)\), где \(0 \leq r < |b|\).<br>
+            Рассмотрим возможные случаи:</p>
+
+            <p><strong>Случай 1:</strong> \(r = 0\).<br>
+            \(z - 1 = bq - 1 = |b|q_1 - 1 = |b|(q_1 - 1) + (|b| - 1) = bq' + (|b| - 1)\),<br>
+            где \(q'\) — неполное частное, \(|b| - 1\) — остаток, причём \(0 \leq |b|-1 < |b|\).</p>
+
+            <p><strong>Случай 2:</strong> \(r > 0\).<br>
+            Тогда \(q\) и \(r-1\) — искомая пара чисел для \(z-1\) и \(b\).</p>
+
+            <p>Таким образом, существование доказано.</p>
+
+            <p><em>Единственность.</em><br>
+            Методом от противного. Пусть<br>
+            \(a = bq + r,\; 0 \leq r < |b|\)<br>
+            \(a = bq_1 + r_1,\; 0 \leq r_1 < |b|\).<br>
+            Тогда \(bq + r = bq_1 + r_1 \;\Rightarrow\; b(q - q_1) = r_1 - r\).<br>
+            Учитывая, что \(b \neq 0\), рассмотрим возможные случаи:</p>
+
+            <p><strong>1.</strong> \(r_1 = r \;\Rightarrow\; r_1 - r = 0 \;\Rightarrow\; q - q_1 = 0 \;\Rightarrow\; q = q_1\).</p>
+
+            <p><strong>2.</strong> \(r < r_1,\; q \neq q_1\).<br>
+            Тогда \(0 < r_1 - r < |b|\), но \(|b(q - q_1)| \geq |b|\), что приводит к противоречию \(|b| < |b|\). Следовательно, такой случай невозможен.</p>
+
+            <p><strong>3.</strong> \(r_1 < r,\; q \neq q_1\). Невозможен, доказательство аналогично случаю 2.</p>
+
+            <p>Таким образом, из трёх случаев возможен только первый: \(r_1 = r,\; q = q_1\). Единственность доказана.</p>
+
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

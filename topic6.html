@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 6: Упорядоченность кольца целых чисел и методы индукции</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .corollary {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>6. Упорядоченность кольца целых чисел</h1>
+    </div>
+    <div class="topic-content">
+
+        <!-- ===== Часть 1: Упорядоченность кольца целых чисел ===== -->
+        <div class="theorem">
+            <strong>Теорема 9.</strong> Кольцо целых чисел \(\left\langle Z, + , \cdot \right\rangle\) является упорядоченным кольцом с положительным конусом \(N\).
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Множество \(N\) (натуральных чисел) является непустым подмножеством целых чисел, удовлетворяющим всем аксиомам положительного конуса:</p>
+            <ul>
+                <li>\(0 \notin N\);</li>
+                <li>\(\forall a,b \in N : a+b \in N,\; ab \in N\);</li>
+                <li>\(\forall a \in Z : a = 0 \lor a \in N \lor -a \in N\).</li>
+            </ul>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="corollary">
+            <strong>Следствие 1.</strong> Отношение \(<\) на множестве \(Z\), определённое по правилу
+            \[
+            \forall a,b \in Z : a < b \Leftrightarrow b - a \in N,
+            \]
+            является строгим линейным порядком и удовлетворяет свойствам 1–6 (из предыдущих разделов).
+        </div>
+
+        <div class="corollary">
+            <strong>Следствие 2.</strong> Отношение \(\leq\) на множестве \(Z\), определённое по правилу
+            \[
+            \forall a,b \in Z : a \leq b \Leftrightarrow a < b \lor a = b,
+            \]
+            является линейным порядком.
+        </div>
+
+        <!-- ===== Часть 2: Три формы метода математической индукции ===== -->
+        <h2 style="margin-top: 2rem; border-bottom: 2px solid #cbd5e6; padding-bottom: 0.5rem;">Три формы метода математической индукции для целых чисел</h2>
+
+        <div class="theorem">
+            <strong>Теорема 10 (I форма).</strong> Если утверждение \(P\) о целых числах верно для целого числа \(a\) и из верности утверждения \(P\) для произвольного целого числа \(k\), большего \(a\), следует верность утверждения для числа \(k+1\), то утверждение верно для каждого целого числа, большего или равного \(a\).
+            \[
+            \bigl( P(a) \bigr) \;\&\; \bigl( \forall k \in Z,\; a < k : P(k) \Rightarrow P(k+1) \bigr) \;\Rightarrow\; \forall x \in Z,\; a \leq x : P(x).
+            \]
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Проведём методом от противного. Предположим, что \(\exists m \in Z,\; a < m : P(m)\) — ложно. Рассмотрим множество \(M = \{ x \in Z \mid a < x \;\&\; P(x) \text{ — ложно} \}\). \(M\) ограничено снизу числом \(a\). \(M \neq \varnothing\), так как \(m \in M\). Тогда, по <strong>теореме 13</strong>, \(M\) имеет наименьший элемент \(b\). Покажем, что \(P(s)\) истинно, где \(b = s+1\). Предположим, что \(P(s)\) ложно, причём \(s \neq a\) (иначе \(P(s)\) истинно). Тогда \(s \in M\), но это противоречит тому, что \(b\) — наименьший в \(M\). Согласно индуктивному предположению \(P(s)\) истинно \(\Rightarrow P(s+1)\) истинно \(\Rightarrow P(b)\) истинно. Последнее противоречит условию \(P(b)\) ложно. Значит, предположение неверно, и \(\forall x \in Z,\; a \leq x : P(x)\) истинно.</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема 11 (II форма).</strong> Если утверждение \(P\) о целых числах верно для целого числа \(a\) и для произвольного целого числа \(k\), большего \(a\), из верности утверждения \(P\) для всех целых чисел \(x\) таких, что \(a \leq x < k\), следует верность утверждения для числа \(k\), то утверждение верно для каждого целого числа, большего или равного \(a\).
+            \[
+            \bigl( P(a) \bigr) \;\&\; \bigl( \forall k \in Z,\; a < k : P(a \leq x < k) \Rightarrow P(k) \bigr) \;\Rightarrow\; \forall x \in Z,\; a \leq x : P(x).
+            \]
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Проведём методом от противного. Предположим, что \(\exists m \in Z,\; a < m : P(m)\) ложно. Рассмотрим \(M = \{ x \in Z \mid a < x \;\&\; P(x) \text{ — ложно} \}\). \(M\) ограничено снизу числом \(a\), \(M \neq \varnothing\). По <strong>теореме 13</strong>, \(M\) имеет наименьший элемент \(b\). Пусть \(b = s+1\). Предположим, что \(P(s)\) ложно, причём \(s \neq a\) (иначе \(P(s)\) истинно), следовательно, \(a < s\). Тогда \(s \in M\), что противоречит минимальности \(b\). Согласно индуктивному предположению \(P(a \leq s < b)\) истинно \(\Rightarrow P(b)\) истинно. Противоречие с \(P(b)\) ложным. Значит, предположение неверно, и \(\forall x \in Z,\; a \leq x : P(x)\) истинно.</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="theorem">
+            <strong>Теорема 12 (III форма).</strong> Если утверждение \(P\) о целых числах верно для каждого целого числа некоторого непустого неограниченного сверху подмножества множества целых чисел и из верности утверждения \(P\) для произвольного целого числа \(k+1\) следует верность утверждения для числа \(k\), то утверждение верно для каждого целого числа.
+            \[
+            \bigl( A \subseteq Z \bigr) \;\&\; \bigl( A \neq \varnothing,\; A \text{ — не ограничено сверху} \bigr) \;\&\; \bigl( \forall k+1 \in Z : P(k+1) \Rightarrow P(k) \bigr) \;\Rightarrow\; \forall x \in Z : P(x).
+            \]
+        </div>
+        <div class="proof">
+            <strong>Доказательство.</strong>
+            <p>Проведём методом от противного. Предположим, что \(\exists m \in N : P(m)\) ложно. Рассмотрим \(M = \{ x \in Z \mid P(x) \text{ — ложно} \}\). \(M\) ограничено сверху любым элементом из \(A\). \(M \neq \varnothing\), так как \(m \in M\). Тогда, по <strong>теореме 14</strong>, \(M\) имеет наибольший элемент \(a\), причём \(P(a)\) ложно. Рассмотрим элемент \(s = a+1\). \(P(s)\) истинно, иначе \(a\) не был бы наибольшим в \(M\). Согласно индуктивному предположению \(P(s)\) истинно \(\Rightarrow P(a+1)\) истинно \(\Rightarrow P(a)\) истинно, но это противоречит условию \(P(a)\) ложно. Таким образом, предположение неверно, и \(\forall x \in Z : P(x)\) истинно.</p>
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тема 4: Вложение полукольца натуральных чисел в кольцо целых</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        .proof {
+            background: #f9f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        .theorem {
+            background: #eef2ff;
+            font-weight: 500;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .remark {
+            background: #fef9e3;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            margin: 1rem 0;
+        }
+        .topic-content {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="topic-header">
+        <h1>4. Вложение полукольца натуральных чисел в кольцо целых</h1>
+    </div>
+    <div class="topic-content">
+
+        <p>Договоримся обозначать множество целых чисел через \(Z\).</p>
+
+        <div class="theorem">
+            <strong>Теорема 4.</strong> Полукольцо натуральных чисел изоморфно вкладывается в кольцо целых чисел.
+        </div>
+
+        <div class="proof">
+            <strong>Доказательство.</strong>
+
+            <p>Рассмотрим множество \(\aleph = \left\{ \left[ n',1 \right] \in Z \mid n \in N \right\}\).<br>
+            Покажем, что \(\left\langle \aleph, + , \cdot \right\rangle\) — подалгебра алгебры \(Z\).</p>
+
+            <p><em>\(\aleph\) замкнуто относительно сложения и умножения:</em></p>
+            \[
+            \left[ m',1 \right] + \left[ n',1 \right] = \left[ m' + n', 1 + 1 \right] = \left[ m + n' + 1, 1 + 1 \right] = \left[ m + n', 1 \right] = \left[ (m + n)', 1 \right] = \left[ s', 1 \right] \in \aleph
+            \]
+            \[
+            \begin{aligned}
+            \left[ m',1 \right] \cdot \left[ n',1 \right] &= \left[ m'n' + 1 \cdot 1, m' + n' \right] = \left[ m'n' + 1, m' + n' \right] \\
+            &= \left[ (mn)' + m + n + 1, m + n + 1 + 1 \right] = \left[ (mn)', 1 \right] \in \aleph.
+            \end{aligned}
+            \]
+
+            <p>Рассмотрим соответствие \(\sigma: N \rightarrow \aleph\), заданное по правилу \(\sigma(n) = \left[ n',1 \right]\) \(\forall n \in N\).</p>
+
+            <p><em>\(\sigma\) — отображение:</em><br>
+            <em>Всюду определённость</em> очевидна, поскольку для каждого натурального числа \(n\) можно построить класс \(\left[ n',1 \right]\).<br>
+            <em>Однозначность:</em> \(\forall n,m \in N\; n = m \Rightarrow \sigma(n) = \sigma(m)\):<br>
+            \(\forall n,m \in N\; n = m \Rightarrow n' = m' \Rightarrow n' + 1 = m' + 1 \Rightarrow (n',1) \sim (m',1) \Rightarrow \left[ n',1 \right] = \left[ m',1 \right] \Rightarrow \sigma(n) = \sigma(m).\)</p>
+
+            <p><em>\(\sigma\) — биекция:</em><br>
+            <em>Инъективность:</em> \(\forall n,m \in N\; \sigma(n) = \sigma(m) \Rightarrow n = m\):<br>
+            \(\sigma(n) = \sigma(m) \Rightarrow \left[ n',1 \right] = \left[ m',1 \right] \Rightarrow (n',1) \sim (m',1) \Rightarrow n' + 1 = m' + 1 \Rightarrow n' = m' \Rightarrow n = m\).<br>
+            <em>Сюръективность:</em> \(\forall \left[ n',1 \right] \in \aleph \Rightarrow \exists m \in N\; \sigma(m) = \left[ n',1 \right]\):<br>
+            Возьмём \(m = n\), поскольку \(\sigma(n) = \left[ n',1 \right]\). В силу произвольности \(\left[ n',1 \right] \in \aleph\) сюръективность доказана.</p>
+
+            <p><em>\(\sigma\) — гомоморфизм:</em><br>
+            <em>Сохранение операции сложения:</em> \(\sigma(n + m) = \sigma(n) + \sigma(m)\):<br>
+            \[
+            \sigma(n + m) = \left[ (n + m)', 1 \right],
+            \]
+            \[
+            \sigma(n) + \sigma(m) = \left[ n',1 \right] + \left[ m',1 \right] = \left[ n' + m', 1 + 1 \right] = \left[ (n' + m) + 1, 1 + 1 \right] = \left[ n' + m, 1 \right] = \left[ (n + m)', 1 \right] = \sigma(n + m).
+            \]
+
+            <em>Сохранение операции умножения:</em> \(\sigma(n \cdot m) = \sigma(n) \cdot \sigma(m)\):<br>
+            \[
+            \sigma(n \cdot m) = \left[ (n \cdot m)', 1 \right],
+            \]
+            \[
+            \begin{aligned}
+            \sigma(n) \cdot \sigma(m) &= \left[ n',1 \right] \cdot \left[ m',1 \right] = \left[ m'n' + 1 \cdot 1, m' + n' \right] = \left[ m' \cdot n' + 1, m' + n' \right] \\
+            &= \left[ (m \cdot n)' + m + n + 1, m + n + 1 + 1 \right] = \left[ (m \cdot n)', 1 \right] = \sigma(n \cdot m).
+            \end{aligned}
+            \]
+
+            <p>Таким образом доказано, что алгебра \(\left\langle N, + , \cdot \right\rangle\) изоморфна подалгебре \(\left\langle \aleph, + , \cdot \right\rangle\) алгебры \(\left\langle Z, + , \cdot \right\rangle\). Следовательно, \(\left\langle N, + , \cdot \right\rangle\) изоморфно вкладывается в \(\left\langle Z, + , \cdot \right\rangle\).</p>
+
+            <em>Что и требовалось доказать.</em>
+        </div>
+
+        <div class="remark">
+            <strong>Замечание.</strong> Поскольку полукольцо натуральных чисел вкладывается в кольцо целых чисел, то отождествим элементы \(\left[ n',1 \right]\) и \(n\), т.е. будем считать их (тождественно) равными. Ввиду этого отождествления получим \(N \subset Z\).
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← Вернуться к оглавлению</a>
+</div>
+</body>
+</html>
